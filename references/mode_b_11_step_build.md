@@ -6,7 +6,7 @@ Use Mode B when building a new static, content, or local-service website from sc
 
 ## Step 1: Environment, Stack & Tooling Setup Check
 
-1. Confirm target stack/framework upfront: default to **Astro** for static, content, and local-service sites, or confirm the user's existing mandated framework.
+1. Confirm target stack/framework upfront: default to **Astro** for static, content, and local-service sites, or confirm the user's existing mandated framework. *(Scope note — `K8WPGU5D9Vs`: zero-CMS Astro builds excel for local-service and content sites, with Nico's `99 Website` directional benchmark reporting `99/100/100/100` Lighthouse + `3/3` Agentic Browsing, and are **explicitly NOT suited for dynamic multi-SKU e-commerce** — route full e-commerce storefronts to dedicated platforms like Shopify/WooCommerce.)*
 2. Verify `node -v` (`>= 22.0.0`), hosting target, repository setup, and `modern-web-guidance` availability (preferring a local installed skill or `npx --offline`; ask explicit user consent before running any remote `npx -y modern-web-guidance@1.0.2` command, or `@latest` if explicitly requested).
 3. Verify any connected keyword, analytics, or Search Console tools before writing code.
 4. Flag missing credentials or CLI blockers immediately instead of assuming access.
