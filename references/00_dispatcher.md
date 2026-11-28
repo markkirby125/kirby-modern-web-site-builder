@@ -36,3 +36,22 @@ Pairs **Google Chrome Modern Web Guidance (`1.x`)** (native web platform APIs, B
 | Audit & modernize an existing site (CLI setup, scans, dual checklists, remediation sign-off) | [`mode_a_modernize_audit.md`](mode_a_modernize_audit.md) |
 | 11-step build pipeline & 5 mandatory human-in-the-loop checkpoints | [`mode_b_11_step_build.md`](mode_b_11_step_build.md) |
 | Specialist Kirby skill handoffs (hygiene, UI, CRO, copy, local SEO, microsites, AEO, chrome drift) | [`sibling_handoffs.md`](sibling_handoffs.md) |
+
+## Bundled Deterministic Scripts & Templates
+
+Zero-dependency Node.js ESM gates (**20 CLI scripts + 3 `lib/` helper modules = 23 `.mjs` files**, plus Astro/site starter scaffolds adapted from MIT-licensed `NicoSKOOL/99-website`; see [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)) are bundled directly inside this skill root (`scripts/` and `templates/`), accessible from both Claude Code (`~/.claude/skills/kirby-modern-web-site-builder/`) and AGY CLI (`~/.agents/skills/kirby-modern-web-site-builder/` and `~/.gemini/skills/kirby-modern-web-site-builder/`):
+
+- **Environment & Workflow State**: `scripts/doctor.mjs` (local Node/Chrome/Lighthouse/skills/MCP readiness JSON via `--no-install`, no remote `npx` downloads), `scripts/next-step.mjs`, `scripts/site-init.mjs`, `scripts/confirm-count.mjs`, `scripts/site-data.mjs`
+- **Scaffolding, Sitemap & Media**: `scripts/scaffold-site.mjs` (uses `templates/astro-starter/`), `scripts/validate-sitemap.mjs`, `scripts/crawl.mjs`, `scripts/optimize-images.mjs`, `scripts/fal-image.mjs`, plus `templates/site/`
+- **Deterministic SEO, Schema & Quality Gates**: `scripts/verify-seo.mjs`, `scripts/validate-jsonld.mjs`, `scripts/check-links.mjs`, `scripts/check-content.mjs`, `scripts/validate-redirects.mjs`, `scripts/gbp-parity.mjs`, `scripts/lighthouse-gate.mjs`, `scripts/check-live.mjs`, `scripts/audit-report.mjs`, `scripts/compare-audits.mjs`
+- **Shared Helpers (`scripts/lib/`)**: `scripts/lib/csv.mjs`, `scripts/lib/html.mjs`, `scripts/lib/keyword.mjs`
+
+### Required `sites/<slug>/` Workspace Layout
+
+The bundled 99-website gates expect each site build under `sites/<slug>/`:
+- `sites/<slug>/business/client.md` (business facts, NAP, services, GBP details)
+- `sites/<slug>/research/site-map.csv` (keyword-backed page plan & URL hierarchy)
+- `sites/<slug>/site/src/data/site.json` (normalized site config emitted by `site-data.mjs`)
+- `sites/<slug>/site/src/content/pages/*.json` (page payloads consumed by `astro-starter`)
+- `sites/<slug>/site/dist/` (built static HTML/assets checked by SEO, link, JSON-LD, and content gates)
+- `sites/<slug>/audits/lighthouse-<label>.json` (Lighthouse gate outputs consumed by `audit-report.mjs` and `compare-audits.mjs`)
