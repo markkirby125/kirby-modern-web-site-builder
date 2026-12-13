@@ -41,18 +41,18 @@ Use Mode B when building a new static, content, or local-service website from sc
    npx -y modern-web-guidance@1.0.2 search "<component-or-task>"
    npx -y modern-web-guidance@1.0.2 retrieve "<guide-id>"
    ```
-3. Implement clean `robots.txt`, optional `llms.txt` (only if requested; never pitched as a ranking strategy), OpenGraph/social metadata, canonicals, and properly sized `WebP`/`AVIF` images with descriptive `alt` text.
+3. Implement clean `robots.txt`, optional `llms.txt` (only if requested; never pitched as a ranking strategy), OpenGraph/social metadata with a **decoupled `1200x630` `og:image`** (high-contrast value-prop SERP thumbnail), self-referencing canonicals (no multi-hop variant canonical chains), **non-AJAX HTML FAQ accordions** (native `<details>` or HTML/CSS/JS toggle), and properly sized `WebP`/`AVIF` images with descriptive `alt` text.
 
 ## Step 6: Implement Technical SEO Foundations Layer
 
-1. Add verified JSON-LD schema matching visible page content (never fabricate `AggregateRating`, `Review`, or unverified claims).
-2. Verify XML sitemap (`sitemap.xml`) generation, clean `robots.txt` directives, canonical URLs, 301 redirect rules (if migrating), and image `alt` + dimension attributes across all built pages.
+1. Add verified JSON-LD schema matching visible page content: **ban `AggregateRating`, `Review`, `AggregateOffer`, and `Offer` on `LocalBusiness`/`Organization` commercial/local pages** (preserving only the genuine ecommerce `Product` `Offer` carve-out; enforced unconditionally by `scripts/validate-jsonld.mjs`). Populate Companies House / official-registry `foundingDate`, `founder`, and complete `sameAs` links.
+2. Verify XML sitemap (`sitemap.xml`) generation (**strip thin testimonial URLs**), clean `robots.txt` directives, canonical URLs (zero multi-hop variant canonical chains), 301 redirect rules (if migrating), valid navbar logo `href`, and image `alt` + dimension attributes across all built pages.
 
 ## Step 7: Align Google Business Profile & Local Entity Signals
 
 *(For local-service or physical-location businesses; mark `N/A - Non-Local Business` if purely digital/global.)*
 
-1. Verify exact Name, Address, Phone (NAP) parity, service categories, service areas, operating hours, and local-page alignment against the Google Business Profile and directory records (run `node <skill-root>/scripts/gbp-parity.mjs` where applicable).
+1. Verify exact Name, Address, Phone (NAP) parity, service categories, service areas, **3P-identical operating hours** (never list `24/7` on `/contact` if GBP or third-party directories list closed Sundays), and local-page alignment against the Google Business Profile and directory records (run `node <skill-root>/scripts/gbp-parity.mjs` where applicable). Use the **real local phone number** (never replace NAP with a tracking number) and enforce **Phone Lock** (exact phone next to brand/founder in visible copy + schema, with complete `sameAs` pointing core social/directory profiles back to the domain).
 2. Flag discrepancies as owner actions; never auto-edit live Google Business Profile records without explicit approval.
 
 ### Checkpoint 3 (Build & Technical SEO Review)
@@ -78,7 +78,7 @@ Use Mode B when building a new static, content, or local-service website from sc
 ## Step 10: Deploy to Staging / Preview & Verify
 
 1. Deploy ONLY to a staging or preview URL first (after Checkpoint 4 sign-off).
-2. Verify the staging deployment: HTTP status codes, live `sitemap.xml`, live `robots.txt`, canonicals, metadata, 301 redirects (if migrating), and confirm whether staging `noindex` is properly configured during preview and ready to be cleared for production (`node <skill-root>/scripts/check-live.mjs`).
+2. Verify the staging deployment: HTTP status codes, live `sitemap.xml`, live `robots.txt`, canonicals, metadata, 301 redirects (if migrating), `/test-404-check` soft-404 probe (must return HTTP `404`, fail on `200`), valid/live navbar logo link `href`, and confirm whether staging `noindex` is properly configured during preview and ready to be cleared for production (`node <skill-root>/scripts/check-live.mjs`).
 
 ### Checkpoint 5 (Go-Live & Production Promotion Approval)
 **PAUSE.** Present the verified staging/preview URL and verification output. Obtain explicit user sign-off before promoting/deploying to production. After approval and production deploy, re-verify HTTP 200s, `sitemap.xml`, `robots.txt`, canonicals, metadata, and absence of unintended `noindex` headers or meta tags on the live production URL.

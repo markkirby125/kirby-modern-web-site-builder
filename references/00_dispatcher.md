@@ -37,6 +37,13 @@ Pairs **Google Chrome Modern Web Guidance (`1.x`)** (native web platform APIs, B
 | 11-step build pipeline & 5 mandatory human-in-the-loop checkpoints | [`mode_b_11_step_build.md`](mode_b_11_step_build.md) |
 | Specialist Kirby skill handoffs (hygiene, UI, CRO, copy, local SEO, microsites, AEO, chrome drift) | [`sibling_handoffs.md`](sibling_handoffs.md) |
 
+## Canonical `agent-kb` Ground Truth
+
+Pull live rules via `agent-kb` MCP before diverging from defaults:
+- `kb_get("dev.web.curated_video_directory")` — Shorts-free curated video directory pattern (Firecrawl Alexandria, CF Workers cron, anti-doorway rollout, AgentShield, 6-layer monetization).
+- `kb_get("seo.local.location_pages_and_shingling")` — 21-Page local blueprint, 8-word shingle near-dup floor (`>=60%` unique & `<25%` shingle), and 60d post-index triage.
+- `kb_get("seo.onpage.geo_and_ctr")` — Schema de-risking (ban `AggregateRating`/`Review`/`AggregateOffer`/`Offer` on commercial/local; genuine ecommerce `Product` `Offer` carve-out), `1200x630` decoupled `og:image`, non-AJAX HTML FAQ accordions, and NavBoost centerpiece mirroring.
+
 ## Bundled Deterministic Scripts & Templates
 
 Zero-dependency Node.js ESM gates (**20 CLI scripts + 3 `lib/` helper modules = 23 `.mjs` files**, plus Astro/site starter scaffolds adapted from MIT-licensed `NicoSKOOL/99-website`; see [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)) are bundled directly inside this skill root (`scripts/` and `templates/`), accessible from both Claude Code (`~/.claude/skills/kirby-modern-web-site-builder/`) and AGY CLI (`~/.agents/skills/kirby-modern-web-site-builder/` and `~/.gemini/skills/kirby-modern-web-site-builder/`):
