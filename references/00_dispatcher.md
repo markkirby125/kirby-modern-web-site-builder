@@ -43,6 +43,7 @@ Pull live rules via `agent-kb` MCP before diverging from defaults:
 - `kb_get("dev.web.curated_video_directory")` — Shorts-free curated video directory pattern (Firecrawl Alexandria, CF Workers cron, anti-doorway rollout, AgentShield, 6-layer monetization).
 - `kb_get("seo.local.location_pages_and_shingling")` — 21-Page local blueprint, 8-word shingle near-dup floor (`>=60%` unique & `<25%` shingle), and 60d post-index triage.
 - `kb_get("seo.onpage.geo_and_ctr")` — Schema de-risking (ban `AggregateRating`/`Review`/`AggregateOffer`/`Offer` on commercial/local; genuine ecommerce `Product` `Offer` carve-out), `1200x630` decoupled `og:image`, non-AJAX HTML FAQ accordions, and NavBoost centerpiece mirroring.
+- `kb_get("seo.technical.agentic_seo_workflows")` — Autonomous coding-agent Git rollback & staging guardrails, CWV green-threshold vs. 100/100 diminishing returns + 3P cookie-banner mobile drag, conditional WP-to-Astro migration gate (`HTML -> Status 200 -> Non-Indexable` crawl), and Bing IndexNow sync.
 
 ## Bundled Deterministic Scripts & Templates
 
