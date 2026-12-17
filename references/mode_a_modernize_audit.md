@@ -55,7 +55,7 @@ Group audit findings into two distinct checklists with concrete pass/fail checks
 ### Checklist B: On-Site Technical SEO
 
 - Clean crawlable HTML; `robots.txt` and `<meta name="robots">` do not block intended crawlers.
-- XML sitemap (`sitemap.xml`) exists, validates, uses accurate `<lastmod>` dates where tracked, returns HTTP 200 on the served site, and **strips thin testimonial/review URLs** so dead-weight pages do not dilute crawl budget.
+- XML sitemap (`sitemap.xml`) exists, validates, uses accurate `<lastmod>` dates where tracked (verify build/deploy scripts do **not** bulk-bump `<lastmod>` on routine CSS/template deploys without a verified material factual diff; `kb_get("seo.core_updates.jan2027_freshness_and_diagnostics")`), returns HTTP 200 on the served site, and **strips thin testimonial/review URLs** so dead-weight pages do not dilute crawl budget.
 - Canonical URLs (`<link rel="canonical">`) resolve accurately without loops, mismatches, or **multi-hop variant canonical chains** (7-hop variant canonicals cause long-term ranking oscillation; self-reference demand-bearing variants instead).
 - Redirects, soft-404s & header chrome: Legacy or moved paths return clean 301 redirects (no chains/loops); missing pages return proper 404 or 410 status codes — probe `/test-404-check` (must return HTTP `404`, fail if `200` soft-404 via `scripts/check-live.mjs`); verify header/navbar logo links have a valid live `href` (not empty, `#`, or 404); `hreflang` links are bidirectional and valid if multilingual.
 - Single `<h1>` per page and logical heading hierarchy (`<h1>` to `<h6>`) without skipped heading levels.
