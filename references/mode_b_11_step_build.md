@@ -41,7 +41,7 @@ Use Mode B when building a new static, content, or local-service website from sc
    npx -y modern-web-guidance@1.0.2 search "<component-or-task>"
    npx -y modern-web-guidance@1.0.2 retrieve "<guide-id>"
    ```
-3. Implement clean `robots.txt`, optional `llms.txt` (only if requested; never pitched as a ranking strategy), OpenGraph/social metadata with a **decoupled `1200x630` `og:image`** (high-contrast value-prop SERP thumbnail), self-referencing canonicals (no multi-hop variant canonical chains), **non-AJAX HTML FAQ accordions** (native `<details>` or HTML/CSS/JS toggle), and properly sized `WebP`/`AVIF` images with descriptive `alt` text.
+3. Implement clean `robots.txt`, optional `llms.txt` (only if requested; never pitched as a ranking strategy), OpenGraph/social metadata with a **decoupled `1200x630` `og:image`** (high-contrast value-prop SERP thumbnail), self-referencing canonicals (no multi-hop variant canonical chains), the **3-Page Operational Trust Split** (root `/about` with `<title>`/`<h1>` = `About [Exact Brand Name]` and plain-HTML credentials/outbound-linked awards, `/faq` with **plain crawlable HTML** brand-named BLUF answers — native `<details>` or visible HTML, avoiding JS-only hidden accordions; note Google retired `FAQPage` rich results **May 7, 2026** so treat `FAQPage` JSON-LD as optional clarity only — and `/brand-facts` SSOT with zero contradictory figures), and properly sized `WebP`/`AVIF` images with descriptive `alt` text (`kb_get("seo.ai_search.about_and_faq_architecture")`).
 
 ## Step 6: Implement Technical SEO Foundations Layer
 
