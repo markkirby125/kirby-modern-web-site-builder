@@ -45,6 +45,7 @@ Pull live rules via `agent-kb` MCP before diverging from defaults:
 - `kb_get("seo.onpage.geo_and_ctr")` — Schema de-risking (ban `AggregateRating`/`Review`/`AggregateOffer`/`Offer` on commercial/local; genuine ecommerce `Product` `Offer` carve-out), `1200x630` decoupled `og:image`, non-AJAX HTML FAQ accordions, and NavBoost centerpiece mirroring.
 - `kb_get("seo.ai_search.about_and_faq_architecture")` — 3-Page Operational Trust Split (root `/about` [`About [Exact Brand Name]`], `/faq` plain-HTML BLUF, `/brand-facts` SSOT), 6-block `/about` proof checklist, and May 7, 2026 `FAQPage` rich-results retirement.
 - `kb_get("seo.technical.agentic_seo_workflows")` — Autonomous coding-agent Git rollback & staging guardrails, CWV green-threshold vs. 100/100 diminishing returns + 3P cookie-banner mobile drag, conditional WP-to-Astro migration gate (`HTML -> Status 200 -> Non-Indexable` crawl), and Bing IndexNow sync.
+- `kb_get("seo.links.pdf_and_entity_seeding")` — Serve downloadable PDFs with Cloudflare `_headers` / Worker HTTP `Link: <https://domain/target/>; rel="canonical"` (or `X-Robots-Tag: noindex`) and publish commercial facts in SSR HTML first.
 
 ## Bundled Deterministic Scripts & Templates
 
